@@ -7,6 +7,7 @@
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),movies)">RixFlix_CategoryHub_Reload</include>
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),shows)">RixFlix_CategoryHub_Reload</include>
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),reference)">RixFlix_CategoryHub_Reload</include>
+    <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),christmas)">RixFlix_CategoryHub_Reload</include>
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),netflix)">RixFlix_CategoryHub_Reload</include>
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),disney)">RixFlix_CategoryHub_Reload</include>
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),hulu)">RixFlix_CategoryHub_Reload</include>

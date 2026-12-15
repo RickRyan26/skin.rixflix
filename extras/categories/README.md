@@ -12,6 +12,13 @@ curtains and warm highlights. Generated original:
 The repo asset is an optimized JPEG; the native category layout owns its corner
 mask and focus treatment. No text overlay or separate Coming Soon card style.
 
+Christmas adds a twelfth 560×315 card (2026-12-15), generated with Codex's built-in
+image tool from the existing cards as style references: the same ivory lettering, dark
+evergreen base, emerald and gold ribbons, fir corners with warm lights. Prompt rules that
+mattered: one word about 78% of the width, a clean dark middle band, decoration only in
+the corners. Generated original:
+`~/.codex/generated_images/01a2795f-67a3-79a0-a65e-d0037fbd602f/exec-9f5e7f37-160a-4fad-ad93-04b8d7cce3ca.png`.
+
 The Disney wordmark uses the official press asset, composited in white over the
 original generated background. Source: https://press.disneyplus.com/about/disney-plus-logo-2024
 Original asset: https://lumiere-a.akamaihd.net/v1/images/a8e5567d1658de062d95d079ebf536b0_4096x2309_6dedcc02.png

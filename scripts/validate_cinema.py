@@ -82,7 +82,7 @@ def check_home_rows(constants):
     assert (ROOT / 'extras/categories/coming_soon.jpg').is_file()
     assert category_list.findtext('movement') == '2'
     assert 80 + 2 * num('home_category_itemlayout_w') + cw <= 1920 - 16
-    for key in ('past_year', 'movies', 'shows', 'reference', 'netflix', 'disney', 'hulu', 'max', 'paramount', 'prime'):
+    for key in ('past_year', 'movies', 'shows', 'reference', 'christmas', 'netflix', 'disney', 'hulu', 'max', 'paramount', 'prime'):
         assert (ROOT / 'extras/categories' / (key + '.jpg')).is_file(), key
     for layout in (premiere, category):
         assert not layout.findall('.//animation'), 'Home cards must not add per-item animation'
@@ -326,7 +326,7 @@ def check_hub_conditions():
     hub = (ROOT / '1080i/Includes_CategoryHub.xml').read_text()
     # 1.12.62: a condition per category makes Kodi reload the hub, which alone frees the last page's posters.
     hub_window = (ROOT / '1080i/Custom_1101_Hub.xml').read_text()
-    for category in ('past_year', 'movies', 'shows', 'reference', 'netflix', 'disney', 'hulu', 'max', 'paramount', 'prime'):
+    for category in ('past_year', 'movies', 'shows', 'reference', 'christmas', 'netflix', 'disney', 'hulu', 'max', 'paramount', 'prime'):
         assert f'Property(RixFlix.Category),{category})">RixFlix_CategoryHub_Reload<' in hub_window, category
     # 1.12.63: Back reloads the hub with no controls, and only a third window makes that activation real.
     assert 'Property(RixFlix.Category))">RixFlix_CategoryHub<' in hub_window, 'an empty category must load no rows'
