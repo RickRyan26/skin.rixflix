@@ -14,6 +14,8 @@
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),max)">RixFlix_CategoryHub_Reload</include>
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),paramount)">RixFlix_CategoryHub_Reload</include>
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),prime)">RixFlix_CategoryHub_Reload</include>
+    <!-- 1.16.16: every tile click flips RixFlix.CategoryOpen (Includes_Lists.xml), so every open reloads. Without it, a page left without Back (the remote's Home key runs ActivateWindow(Home) from anywhere) kept RixFlix.Category set; reopening the same tile changed no condition, Kodi kept the old page, its manifest never re-ran and the rows stayed hidden (theater 2026-12-17). -->
+    <include condition="String.IsEmpty(Window(Home).Property(RixFlix.CategoryOpen))">RixFlix_CategoryHub_Reload</include>
     <controls>
         <include condition="!String.IsEmpty(Window(Home).Property(RixFlix.Category))">RixFlix_CategoryHub</include>
     </controls>

@@ -947,6 +947,9 @@
                 <onclick condition="!String.IsEqual(ListItem.Property(RixFlix.CategoryKey),coming_soon)">SetProperty(RixFlix.Category,$INFO[ListItem.Property(RixFlix.CategoryKey)],Home)</onclick>
                 <onclick condition="!String.IsEqual(ListItem.Property(RixFlix.CategoryKey),coming_soon)">SetProperty(RixFlix.CategoryLabel,$ESCINFO[ListItem.Label],Home)</onclick>
                 <onclick condition="!String.IsEqual(ListItem.Property(RixFlix.CategoryKey),coming_soon)">ClearProperty(RixFlix.CategoryReady,Home)</onclick>
+                <!-- Flip the per-open reload key (Custom_1101_Hub.xml). CGUIAction::ExecuteActions tests every condition before it runs any action, so exactly one of these two runs. -->
+                <onclick condition="!String.IsEqual(ListItem.Property(RixFlix.CategoryKey),coming_soon) + String.IsEmpty(Window(Home).Property(RixFlix.CategoryOpen))">SetProperty(RixFlix.CategoryOpen,1,Home)</onclick>
+                <onclick condition="!String.IsEqual(ListItem.Property(RixFlix.CategoryKey),coming_soon) + !String.IsEmpty(Window(Home).Property(RixFlix.CategoryOpen))">ClearProperty(RixFlix.CategoryOpen,Home)</onclick>
                 <onclick condition="!String.IsEqual(ListItem.Property(RixFlix.CategoryKey),coming_soon)">ActivateWindow(1101)</onclick>
                 <nested />
                 <left>home_row_list_l</left>

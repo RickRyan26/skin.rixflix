@@ -330,6 +330,11 @@ def check_hub_conditions():
         assert f'Property(RixFlix.Category),{category})">RixFlix_CategoryHub_Reload<' in hub_window, category
     # 1.12.63: Back reloads the hub with no controls, and only a third window makes that activation real.
     assert 'Property(RixFlix.Category))">RixFlix_CategoryHub<' in hub_window, 'an empty category must load no rows'
+    # 1.16.16: the Home key leaves without Back; a per-open key must still reload the same category.
+    assert 'String.IsEmpty(Window(Home).Property(RixFlix.CategoryOpen))">RixFlix_CategoryHub_Reload<' in hub_window, 'every open must reload'
+    lists = (ROOT / '1080i/Includes_Lists.xml').read_text()
+    assert ('+ String.IsEmpty(Window(Home).Property(RixFlix.CategoryOpen))">SetProperty(RixFlix.CategoryOpen,1,Home)<' in lists
+            and '+ !String.IsEmpty(Window(Home).Property(RixFlix.CategoryOpen))">ClearProperty(RixFlix.CategoryOpen,Home)<' in lists), 'tile click must flip the per-open key'
     timers = (ROOT / '1080i/Timers.xml').read_text()
     assert ('<onstart>ClearProperty(RixFlix.Category,Home)</onstart>\n'
             '        <onstart>ActivateWindow(1110)</onstart>\n'
