@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="window" id="1101">
     <defaultcontrol always="false">8901</defaultcontrol>
+    <!-- 1.16.17: a fresh open (the tile click cleared CategoryReady) starts at the top, wherever the last visit left focus. Back parks on 8901 itself; the Home key does not, so the reopened page restored the old row (theater 2026-12-17 16:29, focus stayed on 8104). rixflix_category_ready then moves 8901 to the first row. A return from playback keeps CategoryReady and its card. onload actions run after RestoreControlStates (CGUIWindow::OnInitWindow). -->
+    <onload condition="String.IsEmpty(Window(Home).Property(RixFlix.CategoryReady))">SetFocus(8901)</onload>
     <onunload>ClearProperty(RixFlix.CategoryReturn.Go,Home)</onunload>
     <!-- A kept-in-memory window never frees its rows' posters on close, so each category stacked on the last. An include condition that changes makes Kodi reload the window (CGUIWindow::NeedLoad), so a new category starts empty and the hub holds one page's posters at most. Back goes further: rixflix_category_return clears the category and reopens this window with no controls, which frees the page before Home appears. -->
     <include condition="String.IsEqual(Window(Home).Property(RixFlix.Category),past_year)">RixFlix_CategoryHub_Reload</include>

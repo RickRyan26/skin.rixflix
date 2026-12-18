@@ -332,6 +332,8 @@ def check_hub_conditions():
     assert 'Property(RixFlix.Category))">RixFlix_CategoryHub<' in hub_window, 'an empty category must load no rows'
     # 1.16.16: the Home key leaves without Back; a per-open key must still reload the same category.
     assert 'String.IsEmpty(Window(Home).Property(RixFlix.CategoryOpen))">RixFlix_CategoryHub_Reload<' in hub_window, 'every open must reload'
+    assert '<onload condition="String.IsEmpty(Window(Home).Property(RixFlix.CategoryReady))">SetFocus(8901)</onload>' in hub_window, (
+        'a fresh open must start at the top, not the last visit\'s row')
     lists = (ROOT / '1080i/Includes_Lists.xml').read_text()
     assert ('+ String.IsEmpty(Window(Home).Property(RixFlix.CategoryOpen))">SetProperty(RixFlix.CategoryOpen,1,Home)<' in lists
             and '+ !String.IsEmpty(Window(Home).Property(RixFlix.CategoryOpen))">ClearProperty(RixFlix.CategoryOpen,Home)<' in lists), 'tile click must flip the per-open key'
